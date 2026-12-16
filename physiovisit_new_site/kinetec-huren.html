@@ -1152,13 +1152,173 @@
         if (rentalForm) {
             // Track form start
             const formFields = rentalForm.querySelectorAll('input, select, textarea');
-            let formStarted = false;\n            \n            formFields.forEach(function(field) {
+            let formStarted = false;
+            
+            formFields.forEach(function(field) {
                 field.addEventListener('focus', function() {
                     if (!formStarted) {
                         formStarted = true;
                         if (typeof gtag !== 'undefined') {
                             gtag('event', 'begin_checkout', {
-                                'event_category': 'ecommerce',\n                                'currency': 'EUR',\n                                'value': 17,\n                                'items': [{\n                                    'item_id': 'KINETEC-CPM-001',\n                                    'item_name': 'Kinetec CPM Machine Verhuur',\n                                    'item_category': 'Medical Equipment Rental',\n                                    'price': 17,\n                                    'quantity': 1\n                                }]\n                            });\n                        }\n                        \n                        // Facebook Pixel InitiateCheckout\n                        if (typeof fbq !== 'undefined') {\n                            fbq('track', 'InitiateCheckout', {\n                                content_type: 'product',\n                                content_ids: ['KINETEC-CPM-001'],\n                                value: 17,\n                                currency: 'EUR'\n                            });\n                        }\n                    }\n                });\n            });\n            \n            // Track form submission\n            rentalForm.addEventListener('submit', function(e) {\n                e.preventDefault();\n                \n                // Track rental request\n                if (typeof gtag !== 'undefined') {\n                    gtag('event', 'purchase', {\n                        'event_category': 'ecommerce',\n                        'transaction_id': 'RENTAL-' + Date.now(),\n                        'currency': 'EUR',\n                        'value': 17,\n                        'items': [{\n                            'item_id': 'KINETEC-CPM-001',\n                            'item_name': 'Kinetec CPM Machine Verhuur',\n                            'item_category': 'Medical Equipment Rental',\n                            'price': 17,\n                            'quantity': 1\n                        }]\n                    });\n                    \n                    gtag('event', 'generate_lead', {\n                        'event_category': 'lead_generation',\n                        'event_label': 'kinetec_rental_form',\n                        'currency': 'EUR',\n                        'value': 17\n                    });\n                }\n                \n                // Facebook Pixel Purchase and Lead\n                if (typeof fbq !== 'undefined') {\n                    fbq('track', 'Purchase', {\n                        content_type: 'product',\n                        content_ids: ['KINETEC-CPM-001'],\n                        value: 17,\n                        currency: 'EUR'\n                    });\n                    \n                    fbq('track', 'Lead', {\n                        content_category: 'Rental Request',\n                        content_name: 'Kinetec CPM Machine',\n                        value: 17,\n                        currency: 'EUR'\n                    });\n                }\n                \n                // Submit the form (replace with actual submission logic)\n                this.submit();\n            });\n        }\n        \n        // Track delivery service selection\n        const deliveryCheckbox = document.getElementById('levering');\n        if (deliveryCheckbox) {\n            deliveryCheckbox.addEventListener('change', function() {\n                if (typeof gtag !== 'undefined') {\n                    gtag('event', 'add_shipping_info', {\n                        'event_category': 'ecommerce',\n                        'currency': 'EUR',\n                        'value': this.checked ? 87 : 17, // 17 + 70 delivery\n                        'shipping_tier': this.checked ? 'delivery_service' : 'pickup'\n                    });\n                }\n            });\n        }\n        \n        // Track rental duration selection\n        const durationSelect = document.getElementById('verwachte-duur');\n        if (durationSelect) {\n            durationSelect.addEventListener('change', function() {\n                if (typeof gtag !== 'undefined') {\n                    gtag('event', 'rental_duration_selected', {\n                        'event_category': 'rental_options',\n                        'event_label': this.value,\n                        'rental_duration': this.value\n                    });\n                }\n            });\n        }\n        \n        // Track CTA button clicks\n        const ctaButtons = document.querySelectorAll('.btn[href*=\"#huur-formulier\"], .btn[href*=\"contact\"]');\n        ctaButtons.forEach(function(button) {\n            button.addEventListener('click', function() {\n                const isRentalCTA = this.href.includes('#huur-formulier');\n                const buttonText = this.textContent.trim();\n                \n                if (typeof gtag !== 'undefined') {\n                    gtag('event', 'select_item', {\n                        'event_category': 'cta_interaction',\n                        'event_label': isRentalCTA ? 'rental_cta' : 'contact_cta',\n                        'item_list_name': 'CTA Buttons',\n                        'items': [{\n                            'item_id': 'KINETEC-CPM-001',\n                            'item_name': 'Kinetec CPM Machine Verhuur',\n                            'item_category': 'Medical Equipment Rental'\n                        }]\n                    });\n                }\n                \n                // Facebook Pixel AddToCart for rental CTA\n                if (isRentalCTA && typeof fbq !== 'undefined') {\n                    fbq('track', 'AddToCart', {\n                        content_type: 'product',\n                        content_ids: ['KINETEC-CPM-001'],\n                        value: 17,\n                        currency: 'EUR'\n                    });\n                }\n            });\n        });\n        \n        // Track scroll to form\n        const formSection = document.getElementById('huur-formulier');\n        if (formSection) {\n            const observer = new IntersectionObserver(function(entries) {\n                entries.forEach(function(entry) {\n                    if (entry.isIntersecting) {\n                        if (typeof gtag !== 'undefined') {\n                            gtag('event', 'view_promotion', {\n                                'event_category': 'engagement',\n                                'event_label': 'rental_form_viewed',\n                                'promotion_name': 'Kinetec Rental Form'\n                            });\n                        }\n                        observer.unobserve(entry.target);\n                    }\n                });\n            }, { threshold: 0.5 });\n            \n            observer.observe(formSection);\n        }\n    });\n    </script>
+                                'event_category': 'ecommerce',
+                                'currency': 'EUR',
+                                'value': 17,
+                                'items': [{
+                                    'item_id': 'KINETEC-CPM-001',
+                                    'item_name': 'Kinetec CPM Machine Verhuur',
+                                    'item_category': 'Medical Equipment Rental',
+                                    'price': 17,
+                                    'quantity': 1
+                                }]
+                            });
+                        }
+                        
+                        // Facebook Pixel InitiateCheckout
+                        if (typeof fbq !== 'undefined') {
+                            fbq('track', 'InitiateCheckout', {
+                                content_type: 'product',
+                                content_ids: ['KINETEC-CPM-001'],
+                                value: 17,
+                                currency: 'EUR'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Track form submission
+            rentalForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Track rental request
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'purchase', {
+                        'event_category': 'ecommerce',
+                        'transaction_id': 'RENTAL-' + Date.now(),
+                        'currency': 'EUR',
+                        'value': 17,
+                        'items': [{
+                            'item_id': 'KINETEC-CPM-001',
+                            'item_name': 'Kinetec CPM Machine Verhuur',
+                            'item_category': 'Medical Equipment Rental',
+                            'price': 17,
+                            'quantity': 1
+                        }]
+                    });
+                    
+                    gtag('event', 'generate_lead', {
+                        'event_category': 'lead_generation',
+                        'event_label': 'kinetec_rental_form',
+                        'currency': 'EUR',
+                        'value': 17
+                    });
+                }
+                
+                // Facebook Pixel Purchase and Lead
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'Purchase', {
+                        content_type: 'product',
+                        content_ids: ['KINETEC-CPM-001'],
+                        value: 17,
+                        currency: 'EUR'
+                    });
+                    
+                    fbq('track', 'Lead', {
+                        content_category: 'Rental Request',
+                        content_name: 'Kinetec CPM Machine',
+                        value: 17,
+                        currency: 'EUR'
+                    });
+                }
+                
+                // Submit the form (replace with actual submission logic)
+                this.submit();
+            });
+        }
+        
+        // Track delivery service selection
+        const deliveryCheckbox = document.getElementById('levering');
+        if (deliveryCheckbox) {
+            deliveryCheckbox.addEventListener('change', function() {
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'add_shipping_info', {
+                        'event_category': 'ecommerce',
+                        'currency': 'EUR',
+                        'value': this.checked ? 87 : 17, // 17 + 70 delivery
+                        'shipping_tier': this.checked ? 'delivery_service' : 'pickup'
+                    });
+                }
+            });
+        }
+        
+        // Track rental duration selection
+        const durationSelect = document.getElementById('verwachte-duur');
+        if (durationSelect) {
+            durationSelect.addEventListener('change', function() {
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'rental_duration_selected', {
+                        'event_category': 'rental_options',
+                        'event_label': this.value,
+                        'rental_duration': this.value
+                    });
+                }
+            });
+        }
+        
+        // Track CTA button clicks
+        const ctaButtons = document.querySelectorAll('.btn[href*=\"#huur-formulier\"], .btn[href*=\"contact\"]');
+        ctaButtons.forEach(function(button) {
+            button.addEventListener('click', function() {
+                const isRentalCTA = this.href.includes('#huur-formulier');
+                const buttonText = this.textContent.trim();
+                
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'select_item', {
+                        'event_category': 'cta_interaction',
+                        'event_label': isRentalCTA ? 'rental_cta' : 'contact_cta',
+                        'item_list_name': 'CTA Buttons',
+                        'items': [{
+                            'item_id': 'KINETEC-CPM-001',
+                            'item_name': 'Kinetec CPM Machine Verhuur',
+                            'item_category': 'Medical Equipment Rental'
+                        }]
+                    });
+                }
+                
+                // Facebook Pixel AddToCart for rental CTA
+                if (isRentalCTA && typeof fbq !== 'undefined') {
+                    fbq('track', 'AddToCart', {
+                        content_type: 'product',
+                        content_ids: ['KINETEC-CPM-001'],
+                        value: 17,
+                        currency: 'EUR'
+                    });
+                }
+            });
+        });
+        
+        // Track scroll to form
+        const formSection = document.getElementById('huur-formulier');
+        if (formSection) {
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        if (typeof gtag !== 'undefined') {
+                            gtag('event', 'view_promotion', {
+                                'event_category': 'engagement',
+                                'event_label': 'rental_form_viewed',
+                                'promotion_name': 'Kinetec Rental Form'
+                            });
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(formSection);
+        }
+    });
+    </script>
     
     <script>
     document.addEventListener('DOMContentLoaded', function() {
