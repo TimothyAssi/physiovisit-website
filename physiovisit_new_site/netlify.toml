@@ -1,13 +1,6 @@
 [build]
   publish = "/"
-  # Installeert de function-dependencies (nodemailer) zodat Netlify de
-  # serverless functions correct kan bundelen.
-  command = "npm install"
-
-# Serverless functions (o.a. de Google Ads lead-webhook)
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
+  command = "echo 'No build required'"
 
 [build.processing]
   skip_processing = false

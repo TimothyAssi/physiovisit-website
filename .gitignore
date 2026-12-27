@@ -1,0 +1,2 @@
+# Dependencies (worden door Netlify tijdens de build geïnstalleerd)
+node_modules/

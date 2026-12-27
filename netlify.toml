@@ -1,0 +1,12 @@
+# Netlify-build config op repo-root (de Base directory staat leeg = repo-root).
+# De statische site staat in physiovisit_new_site/; de publish-directory is in de
+# Netlify-UI ingesteld op physiovisit_new_site en wordt hier bewust NIET overschreven.
+# Dit bestand dient enkel om de serverless functions te bundelen.
+
+[build]
+  # Installeert de function-dependencies (nodemailer) zodat Netlify de functies bundelt.
+  command = "npm install"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
