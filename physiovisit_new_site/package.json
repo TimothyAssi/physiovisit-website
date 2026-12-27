@@ -1,0 +1,9 @@
+{
+  "name": "physiovisit-netlify-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netlify Functions voor physiovisit.be (o.a. Google Ads lead webhook)",
+  "dependencies": {
+    "nodemailer": "^6.9.14"
+  }
+}

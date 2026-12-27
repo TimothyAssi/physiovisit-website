@@ -4,6 +4,10 @@
 # NOTE: Netlify handles HTTP→HTTPS and non-www→www via DNS settings automatically.
 # Do NOT add domain-level redirects here — they cause redirect loops.
 
+# ===== API / WEBHOOKS =====
+# Google Ads lead-formulier webhook -> Netlify Function
+/api/google-ads-lead        /.netlify/functions/google-ads-lead  200!
+
 # ===== DUPLICATE CONTENT FIXES =====
 # gangrevalidatie → canonical is /kinesitherapie/gangrevalidatie.html
 /gangrevalidatie            /kinesitherapie/gangrevalidatie.html 301
