@@ -1,6 +1,8 @@
 [build]
   publish = "/"
-  command = "echo 'No build required'"
+  # Installeert de function-dependencies (nodemailer) zodat Netlify de
+  # serverless functions correct kan bundelen.
+  command = "npm install"
 
 # Serverless functions (o.a. de Google Ads lead-webhook)
 [functions]
